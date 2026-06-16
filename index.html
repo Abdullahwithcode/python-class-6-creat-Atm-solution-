@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Abdullah Bank ATM</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div class="atm-wrap">
+    <!-- ATM Header -->
+    <div class="atm-header">
+      <div class="bank-logo">
+        <span class="logo-icon">🏦</span>
+        <div>
+          <div class="bank-name">ABDULLAH BANK</div>
+          <div class="bank-tagline">Secure · Reliable · Fast</div>
+        </div>
+      </div>
+      <div class="atm-status" id="statusDot"></div>
+    </div>
+
+    <!-- Screen -->
+    <div class="atm-screen">
+      <div class="screen-header" id="screenHeader">ATM TERMINAL</div>
+
+      <!-- PIN Screen -->
+      <div class="screen-content" id="pinScreen">
+        <div class="welcome-msg">Welcome</div>
+        <div class="sub-msg">Please enter your 4-digit PIN</div>
+        <div class="pin-dots">
+          <span class="dot" id="dot1"></span>
+          <span class="dot" id="dot2"></span>
+          <span class="dot" id="dot3"></span>
+          <span class="dot" id="dot4"></span>
+        </div>
+        <input type="password" id="pinInput" maxlength="4" placeholder="••••" autocomplete="off" />
+        <button class="btn-primary" onclick="verifyPIN()">ENTER</button>
+        <div class="error-msg" id="pinError"></div>
+      </div>
+
+      <!-- Menu Screen -->
+      <div class="screen-content hidden" id="menuScreen">
+        <div class="welcome-msg" id="menuWelcome">Welcome!</div>
+        <div class="balance-strip" id="balanceStrip">
+          Balance: <span id="balanceDisplay">PKR 50,000</span>
+        </div>
+        <div class="menu-grid">
+          <button class="menu-btn" onclick="showScreen('checkBalance')">
+            <span class="menu-icon">💰</span>Check Balance
+          </button>
+          <button class="menu-btn" onclick="showScreen('deposit')">
+            <span class="menu-icon">⬆️</span>Deposit Money
+          </button>
+          <button class="menu-btn" onclick="showScreen('withdraw')">
+            <span class="menu-icon">⬇️</span>Withdraw Money
+          </button>
+          <button class="menu-btn" onclick="showScreen('changePin')">
+            <span class="menu-icon">🔐</span>Change PIN
+          </button>
+        </div>
+        <button class="btn-exit" onclick="logout()">🚪 Exit / Logout</button>
+      </div>
+
+      <!-- Check Balance Screen -->
+      <div class="screen-content hidden" id="checkBalance">
+        <div class="screen-title">💰 Account Balance</div>
+        <div class="balance-card">
+          <div class="balance-label">Available Balance</div>
+          <div class="balance-amount" id="balanceAmt">PKR 50,000</div>
+          <div class="balance-sub">Abdullah Bank Savings Account</div>
+        </div>
+        <button class="btn-back" onclick="goBack()">← Back to Menu</button>
+      </div>
+
+      <!-- Deposit Screen -->
+      <div class="screen-content hidden" id="deposit">
+        <div class="screen-title">⬆️ Deposit Money</div>
+        <label>Enter Amount (PKR)</label>
+        <input type="number" id="depositAmt" placeholder="e.g. 5000" min="1" />
+        <button class="btn-primary" onclick="doDeposit()">DEPOSIT</button>
+        <div class="msg-box" id="depositMsg"></div>
+        <button class="btn-back" onclick="goBack()">← Back to Menu</button>
+      </div>
+
+      <!-- Withdraw Screen -->
+      <div class="screen-content hidden" id="withdraw">
+        <div class="screen-title">⬇️ Withdraw Money</div>
+        <label>Enter Amount (PKR)</label>
+        <input type="number" id="withdrawAmt" placeholder="e.g. 2000" min="1" />
+        <button class="btn-primary" onclick="doWithdraw()">WITHDRAW</button>
+        <div class="msg-box" id="withdrawMsg"></div>
+        <button class="btn-back" onclick="goBack()">← Back to Menu</button>
+      </div>
+
+      <!-- Change PIN Screen -->
+      <div class="screen-content hidden" id="changePin">
+        <div class="screen-title">🔐 Change PIN</div>
+        <label>Current PIN</label>
+        <input type="password" id="oldPin" maxlength="4" placeholder="••••" />
+        <label>New PIN (4 digits)</label>
+        <input type="password" id="newPin" maxlength="4" placeholder="••••" />
+        <label>Confirm New PIN</label>
+        <input type="password" id="confirmPin" maxlength="4" placeholder="••••" />
+        <button class="btn-primary" onclick="doChangePin()">CHANGE PIN</button>
+        <div class="msg-box" id="pinChangeMsg"></div>
+        <button class="btn-back" onclick="goBack()">← Back to Menu</button>
+      </div>
+
+      <!-- Blocked Screen -->
+      <div class="screen-content hidden" id="blockedScreen">
+        <div class="blocked-icon">🔒</div>
+        <div class="blocked-title">Card Blocked</div>
+        <div class="blocked-msg">Too many incorrect PIN attempts.<br>Please contact Abdullah Bank support.</div>
+        <div class="contact-info">📞 0800-ABDULLAH | 111-888-999</div>
+      </div>
+    </div>
+
+    <!-- Keypad -->
+    <div class="keypad">
+      <div class="keypad-row">
+        <button onclick="keyPress('1')">1</button>
+        <button onclick="keyPress('2')">2</button>
+        <button onclick="keyPress('3')">3</button>
+      </div>
+      <div class="keypad-row">
+        <button onclick="keyPress('4')">4</button>
+        <button onclick="keyPress('5')">5</button>
+        <button onclick="keyPress('6')">6</button>
+      </div>
+      <div class="keypad-row">
+        <button onclick="keyPress('7')">7</button>
+        <button onclick="keyPress('8')">8</button>
+        <button onclick="keyPress('9')">9</button>
+      </div>
+      <div class="keypad-row">
+        <button onclick="clearPin()" class="key-clear">CLR</button>
+        <button onclick="keyPress('0')">0</button>
+        <button onclick="backspace()" class="key-del">⌫</button>
+      </div>
+    </div>
+
+    <div class="atm-footer">
+      <div class="card-slot">💳 INSERT CARD</div>
+      <div class="cash-slot">💵 CASH SLOT</div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

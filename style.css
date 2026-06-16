@@ -1,0 +1,393 @@
+@import url('https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Rajdhani:wght@400;500;600;700&display=swap');
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --atm-body: #1a1f2e;
+  --atm-panel: #111520;
+  --screen-bg: #0a1628;
+  --screen-green: #00e676;
+  --screen-green-dim: #00b34a;
+  --screen-amber: #ffb300;
+  --accent-blue: #1e88e5;
+  --accent-red: #e53935;
+  --text-primary: #e8f0fe;
+  --text-dim: #90a4ae;
+  --key-bg: #232b3e;
+  --key-hover: #2e3a55;
+  --card-border: #1e3a5f;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #0d1117 0%, #161b27 50%, #0d1117 100%);
+  font-family: 'Rajdhani', sans-serif;
+  padding: 20px;
+}
+
+/* ─── ATM CHASSIS ─── */
+.atm-wrap {
+  width: 420px;
+  background: linear-gradient(180deg, #1e2538 0%, #141926 100%);
+  border-radius: 24px 24px 12px 12px;
+  padding: 24px 24px 20px;
+  box-shadow:
+    0 0 0 2px #2a3450,
+    0 20px 60px rgba(0,0,0,0.7),
+    inset 0 1px 0 rgba(255,255,255,0.05);
+  border: 1px solid #2d3755;
+}
+
+/* ─── HEADER ─── */
+.atm-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid #1e2a45;
+}
+.bank-logo { display: flex; align-items: center; gap: 10px; }
+.logo-icon { font-size: 28px; }
+.bank-name {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 16px;
+  color: var(--screen-green);
+  letter-spacing: 3px;
+  font-weight: 700;
+}
+.bank-tagline { font-size: 10px; color: var(--text-dim); letter-spacing: 1px; margin-top: 2px; }
+
+.atm-status {
+  width: 10px; height: 10px;
+  background: var(--screen-green);
+  border-radius: 50%;
+  box-shadow: 0 0 8px var(--screen-green);
+  animation: pulse 2s infinite;
+}
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+
+/* ─── SCREEN ─── */
+.atm-screen {
+  background: var(--screen-bg);
+  border-radius: 12px;
+  padding: 0;
+  min-height: 320px;
+  border: 2px solid #1a3050;
+  box-shadow: inset 0 2px 20px rgba(0,0,0,0.6), 0 0 20px rgba(0,100,255,0.05);
+  overflow: hidden;
+  position: relative;
+}
+
+.screen-header {
+  background: linear-gradient(90deg, #0d2040, #0a1628);
+  color: var(--screen-green);
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 4px;
+  padding: 8px 16px;
+  border-bottom: 1px solid #1a3050;
+  text-align: center;
+}
+
+.screen-content {
+  padding: 22px 24px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.screen-content.hidden { display: none; }
+
+/* ─── PIN SCREEN ─── */
+.welcome-msg {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--screen-green);
+  letter-spacing: 1px;
+}
+.sub-msg { font-size: 13px; color: var(--text-dim); }
+
+.pin-dots {
+  display: flex;
+  gap: 12px;
+  margin: 4px 0;
+}
+.dot {
+  width: 16px; height: 16px;
+  border-radius: 50%;
+  border: 2px solid #2a4060;
+  background: transparent;
+  transition: background 0.2s, border-color 0.2s;
+}
+.dot.filled {
+  background: var(--screen-green);
+  border-color: var(--screen-green);
+  box-shadow: 0 0 6px var(--screen-green);
+}
+
+input[type="password"],
+input[type="number"],
+input[type="text"] {
+  background: #0d1e35;
+  border: 1px solid #1e3a5f;
+  border-radius: 8px;
+  color: var(--text-primary);
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 18px;
+  padding: 10px 14px;
+  letter-spacing: 6px;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  width: 100%;
+}
+input[type="number"] {
+  letter-spacing: 2px;
+  font-size: 16px;
+}
+input:focus {
+  border-color: var(--accent-blue);
+  box-shadow: 0 0 0 3px rgba(30,136,229,0.15);
+}
+
+label {
+  font-size: 12px;
+  color: var(--text-dim);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  margin-bottom: -6px;
+}
+
+/* ─── BUTTONS ─── */
+.btn-primary {
+  background: linear-gradient(135deg, #1565c0, #1e88e5);
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  padding: 12px;
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  cursor: pointer;
+  transition: transform 0.1s, box-shadow 0.2s;
+  box-shadow: 0 4px 12px rgba(30,136,229,0.3);
+}
+.btn-primary:hover { transform: translateY(-1px); box-shadow: 0 6px 18px rgba(30,136,229,0.4); }
+.btn-primary:active { transform: translateY(0); }
+
+.btn-back {
+  background: transparent;
+  color: var(--text-dim);
+  border: 1px solid #2a3a55;
+  border-radius: 8px;
+  padding: 8px 14px;
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  letter-spacing: 1px;
+  transition: color 0.2s, border-color 0.2s;
+  align-self: flex-start;
+}
+.btn-back:hover { color: var(--text-primary); border-color: #3a5080; }
+
+.btn-exit {
+  background: transparent;
+  color: var(--accent-red);
+  border: 1px solid rgba(229,57,53,0.3);
+  border-radius: 8px;
+  padding: 8px 16px;
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  letter-spacing: 1px;
+  transition: background 0.2s, border-color 0.2s;
+  align-self: flex-end;
+}
+.btn-exit:hover { background: rgba(229,57,53,0.08); border-color: var(--accent-red); }
+
+/* ─── MENU GRID ─── */
+.balance-strip {
+  background: rgba(0,230,118,0.07);
+  border: 1px solid rgba(0,230,118,0.2);
+  border-radius: 8px;
+  padding: 8px 14px;
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 13px;
+  color: var(--screen-green);
+  letter-spacing: 1px;
+}
+.balance-strip span { font-weight: bold; }
+
+.menu-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.menu-btn {
+  background: #0f1e35;
+  border: 1px solid #1e3a5f;
+  border-radius: 10px;
+  color: var(--text-primary);
+  padding: 14px 10px;
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  letter-spacing: 0.5px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  transition: background 0.2s, border-color 0.2s, transform 0.1s;
+}
+.menu-btn:hover {
+  background: #162540;
+  border-color: var(--accent-blue);
+  transform: translateY(-2px);
+}
+.menu-icon { font-size: 20px; }
+
+/* ─── BALANCE CARD ─── */
+.balance-card {
+  background: linear-gradient(135deg, #0d2a4a, #102040);
+  border: 1px solid #1e4070;
+  border-radius: 12px;
+  padding: 24px;
+  text-align: center;
+}
+.balance-label { font-size: 12px; color: var(--text-dim); letter-spacing: 2px; text-transform: uppercase; }
+.balance-amount {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 32px;
+  color: var(--screen-green);
+  margin: 10px 0 6px;
+  text-shadow: 0 0 12px rgba(0,230,118,0.4);
+}
+.balance-sub { font-size: 11px; color: var(--text-dim); letter-spacing: 1px; }
+.screen-title {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--screen-amber);
+  letter-spacing: 1px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid #1e3050;
+}
+
+/* ─── MESSAGES ─── */
+.error-msg {
+  font-size: 13px;
+  color: var(--accent-red);
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  min-height: 18px;
+}
+.msg-box {
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  padding: 10px 14px;
+  border-radius: 8px;
+  display: none;
+}
+.msg-box.success {
+  display: block;
+  background: rgba(0,230,118,0.1);
+  border: 1px solid rgba(0,230,118,0.3);
+  color: var(--screen-green);
+}
+.msg-box.error {
+  display: block;
+  background: rgba(229,57,53,0.1);
+  border: 1px solid rgba(229,57,53,0.3);
+  color: #ef5350;
+}
+
+/* ─── BLOCKED SCREEN ─── */
+.blocked-icon { font-size: 48px; text-align: center; }
+.blocked-title {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--accent-red);
+  text-align: center;
+  letter-spacing: 2px;
+}
+.blocked-msg { font-size: 14px; color: var(--text-dim); text-align: center; line-height: 1.6; }
+.contact-info {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 12px;
+  color: var(--screen-amber);
+  text-align: center;
+  letter-spacing: 1px;
+  padding: 8px;
+  border: 1px solid rgba(255,179,0,0.2);
+  border-radius: 8px;
+  background: rgba(255,179,0,0.05);
+}
+
+/* ─── KEYPAD ─── */
+.keypad {
+  background: #0f1520;
+  border-radius: 12px;
+  padding: 14px;
+  margin-top: 14px;
+  border: 1px solid #1a2540;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.keypad-row {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+}
+.keypad button {
+  width: 60px; height: 44px;
+  background: var(--key-bg);
+  border: 1px solid #1e2e48;
+  border-radius: 8px;
+  color: var(--text-primary);
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 16px;
+  cursor: pointer;
+  transition: background 0.15s, transform 0.1s;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.3);
+}
+.keypad button:hover { background: var(--key-hover); }
+.keypad button:active { transform: scale(0.93); background: #1a2640; }
+.key-clear { color: var(--screen-amber) !important; font-size: 12px !important; }
+.key-del { color: #ef5350 !important; }
+
+/* ─── FOOTER ─── */
+.atm-footer {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid #1a2540;
+}
+.card-slot, .cash-slot {
+  font-size: 10px;
+  color: var(--text-dim);
+  letter-spacing: 1px;
+  text-align: center;
+  padding: 6px 14px;
+  border: 1px solid #1a2540;
+  border-radius: 6px;
+  background: #0a0f1a;
+  font-family: 'Share Tech Mono', monospace;
+}
+
+/* ─── RESPONSIVE ─── */
+@media (max-width: 460px) {
+  .atm-wrap { width: 100%; border-radius: 16px; padding: 16px; }
+  .keypad button { width: 50px; height: 40px; }
+  .balance-amount { font-size: 24px; }
+}
